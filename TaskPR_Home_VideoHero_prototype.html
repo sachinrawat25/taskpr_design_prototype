@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASK PR — Fashion, Lifestyle &amp; Interiors PR | London · Munich · Berlin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900,401,501&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#ffffff;--bg2:#faf8f5;--ink:#1c1a18;--ink2:#494540;--muted:#7a736b;
+  --line:#ececec;--line2:#e2ddd6;
+  --accent:#EAC2A7;--accent-d:#bc8157;--accent-soft:#f8ece2;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink2);font-family:'Satoshi',sans-serif;font-weight:400;line-height:1.75;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+.eyebrow{font-family:'Satoshi',sans-serif;font-size:11.5px;letter-spacing:3.2px;text-transform:uppercase;color:#8a5632;font-weight:600}
+.serif{font-family:'Satoshi',sans-serif}
+
+/* NAV — centered logo, right-side hamburger (Fabric PR reference) */
+nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 56px;height:84px;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 6px 30px rgba(0,0,0,0.05)}
+.nav-side{display:flex;align-items:center}
+.logo{display:flex;align-items:center;justify-content:center;grid-column:2}
+.logo img{height:28px;width:auto}
+.nav-burger{grid-column:3;justify-self:end;width:32px;height:24px;position:relative;cursor:pointer;background:none;border:none;padding:0}
+.nav-burger span{position:absolute;left:0;width:100%;height:1.5px;background:var(--ink);transition:all .35s cubic-bezier(.2,.7,.2,1)}
+.nav-burger span:nth-child(1){top:1px}
+.nav-burger span:nth-child(2){top:11px}
+.nav-burger span:nth-child(3){top:21px}
+.nav-burger.open span:nth-child(1){top:11px;transform:rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){top:11px;transform:rotate(-45deg)}
+
+/* NAV SCRIM (backdrop behind the sliding panel) */
+.nav-scrim{position:fixed;inset:0;background:rgba(20,16,12,0.4);backdrop-filter:blur(2px);z-index:998;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}
+.nav-scrim.open{opacity:1;visibility:visible}
+
+/* RIGHT-SIDE SLIDING NAV PANEL (Fabric PR reference) */
+.nav-panel{position:fixed;top:0;right:0;bottom:0;width:min(430px,86vw);background:#fff;z-index:999;padding:118px 48px 48px;overflow-y:auto;box-shadow:-40px 0 70px rgba(0,0,0,0.14);transform:translateX(100%);transition:transform .5s cubic-bezier(.19,1,.22,1)}
+.nav-panel.open{transform:translateX(0)}
+.nav-panel:not(.open){box-shadow:none}
+.np-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 0;border-bottom:1px solid var(--line);font-family:'Satoshi',sans-serif;font-weight:600;font-size:15.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:color .25s}
+.np-link:hover{color:var(--accent-d)}
+.np-chevron{width:11px;height:11px;flex-shrink:0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.np-link.open .np-chevron{transform:rotate(180deg)}
+.np-submenu{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+.np-submenu.open{max-height:600px}
+.np-submenu a{display:block;padding:11px 0 11px 6px;font-family:'Satoshi',sans-serif;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--line);transition:color .25s}
+.np-submenu a:hover{color:var(--accent-d)}
+.np-cta{margin-top:30px;display:block;text-align:center;font-family:'Satoshi',sans-serif;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;background:var(--accent);color:#1c1a18;padding:15px 0;border-radius:2px;transition:background .25s}
+.np-cta:hover{background:var(--accent-d);color:#fff}
+
+/* HERO (full-screen variant) — the film fills the first screen, the headline
+   sits bottom-left (clear of the film's centred TASK PR end card), and the
+   client strip is laid over the bottom of the film in white. */
+:root{--nav-h:84px;--strip-h:118px}
+.hero{position:relative;height:calc(100svh - var(--nav-h));min-height:560px;overflow:hidden;background:#0e0c0a;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.hero-veil{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(0deg,rgba(14,12,10,.86) 0%,rgba(14,12,10,.55) 22%,rgba(14,12,10,0) 52%),
+    linear-gradient(90deg,rgba(14,12,10,.45) 0%,rgba(14,12,10,0) 55%)}
+.hero-over{position:absolute;left:56px;bottom:calc(var(--strip-h) + 44px);z-index:2;max-width:620px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-over .eyebrow{color:var(--accent);display:inline-block;margin-bottom:18px;font-size:12px;letter-spacing:3.4px}
+.hero-over h1{font-family:'Satoshi',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.3vw,48px);line-height:1.16;letter-spacing:4px;color:#fff;margin-bottom:18px}
+.hero-over h1 em{font-style:normal;font-weight:500;color:var(--accent)}
+.hero-over p{font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.9);max-width:520px;margin-bottom:28px}
+/* The film closes on a large centred TASK PR card (26.7s–30s). While it is on
+   screen the headline steps back so the two never overlap; buttons stay. */
+.hero-over .eyebrow,.hero-over h1,.hero-over p{transition:opacity .6s ease,transform .6s ease}
+.hero.is-endcard .hero-over .eyebrow,.hero.is-endcard .hero-over h1,.hero.is-endcard .hero-over p{opacity:0;transform:translateY(8px)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;padding:15px 30px;border-radius:2px;font-weight:500;transition:all .28s;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--accent);color:#1c1a18}
+.btn-primary:hover{background:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+.film-toggle{position:absolute;right:28px;bottom:calc(var(--strip-h) + 24px);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(20,16,12,.38);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .25s,background .25s}
+.film-toggle:hover,.film-toggle:focus-visible{opacity:1;background:rgba(20,16,12,.6)}
+.film-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.film-toggle svg{width:14px;height:14px}
+.film-toggle .ic-play{display:none}
+.film-toggle.paused .ic-play{display:block}
+.film-toggle.paused .ic-pause{display:none}
+
+/* CLIENT STRIP — overlaid on the bottom of the film, logos in white */
+.hero-mq{position:absolute;left:0;right:0;bottom:0;z-index:2;overflow:hidden;border-top:1px solid rgba(255,255,255,.16);background:rgba(14,12,10,.32);backdrop-filter:blur(8px);padding:18px 0 20px}
+.hero-mq-label{text-align:center;font-size:11px;letter-spacing:3.2px;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:500;margin-bottom:12px}
+.hero-mq-label b{color:var(--accent);font-weight:700}
+.hero-mq-track{display:flex;width:max-content;align-items:center;animation:heroMqScroll 34s linear infinite}
+.hero-mq:hover .hero-mq-track{animation-play-state:paused}
+@keyframes heroMqScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hero-mq-item{display:flex;align-items:center;justify-content:center;padding:0 40px;height:54px}
+.hero-mq-item img{height:34px;width:auto;max-width:150px;object-fit:contain;filter:brightness(0) invert(1);opacity:.88;transition:opacity .3s}
+.hero-mq-item:hover img{opacity:1}
+
+/* SECTIONS */
+section{padding:88px 56px}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 46px}
+.sec-head .eyebrow{display:inline-block;margin-bottom:16px}
+.sec-head h2{font-family:'Satoshi',sans-serif;font-weight:500;font-size:clamp(26px,3.4vw,41px);line-height:1.16;color:var(--ink);letter-spacing:.035em;text-transform:uppercase}
+.sec-head p{margin-top:16px;font-size:15px;color:var(--ink2)}
+
+/* INTRO */
+.intro{background:var(--bg2);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.intro .lead{font-family:'Satoshi',sans-serif;font-weight:500;font-size:clamp(22px,2.8vw,32px);line-height:1.5;letter-spacing:-.3px;color:var(--ink);max-width:900px;margin:0 auto}
+.intro .lead b{font-weight:500;color:var(--accent-d)}
+.intro-meta{display:flex;justify-content:center;gap:54px;margin-top:46px;flex-wrap:wrap}
+.im{ text-align:center}
+.im-v{font-family:'Satoshi',sans-serif;font-size:46px;font-weight:500;color:var(--ink);line-height:1}
+.im-l{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+/* SERVICES — label plate at rest, cream panel rises on hover */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc{position:relative;overflow:hidden;aspect-ratio:1/1;min-height:240px;border-radius:14px;background:#14110e;cursor:pointer;isolation:isolate}
+.svc:focus-visible{outline:1px solid var(--accent-d);outline-offset:4px}
+
+/* photograph */
+.svc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .7s cubic-bezier(.16,1,.3,1)}
+.svc-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(20,16,12,0) 55%,rgba(20,16,12,.22) 100%);
+  transition:opacity .5s cubic-bezier(.16,1,.3,1)}
+
+/* RESTING LABEL PLATE */
+.svc-rest{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;
+  background:#fdf8f3;backdrop-filter:blur(10px);
+  border:1px solid rgba(188,129,87,.16);border-radius:8px;
+  padding:9px 12px;
+  box-shadow:0 12px 26px -18px rgba(28,26,24,.5);
+  transition:opacity .4s ease .12s,transform .5s cubic-bezier(.16,1,.3,1) .12s}
+.svc-rest-row{display:flex;align-items:center;gap:7px;min-width:0}
+.svc-rest .svc-n{flex-shrink:0;font-size:10px;font-weight:600;letter-spacing:1.6px;color:#8a5632}
+/* Every service title is identical: same face, size, weight, tracking, case.
+   Nothing is allowed to shrink to fit — the grid drops a column instead. */
+.svc-rest h3{flex:1;min-width:0;font-family:'Satoshi',sans-serif;font-weight:600;font-size:12px;line-height:1.28;color:var(--ink);letter-spacing:.3px;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The resting plate drops the arrow so the full title always fits on one line
+   at the same size as every other card. The card itself is still clickable and
+   the hover panel carries its own "Explore" link, so no affordance is lost.
+   Set this back to display:flex to bring the arrow back. */
+.svc-arrow{display:none;flex-shrink:0;width:22px;height:22px;border-radius:50%;border:1px solid rgba(138,86,50,.5);
+  align-items:center;justify-content:center;color:#8a5632;
+  transition:all .5s cubic-bezier(.16,1,.3,1)}
+.svc-arrow svg{width:10px;height:10px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.svc-rest .svc-desc{display:none}
+
+/* THE CREAM PANEL THAT RISES */
+.svc-panel{position:absolute;inset:12px;z-index:3;border-radius:10px;
+  background:linear-gradient(165deg,#fdf8f3 0%,#f8ede3 100%);
+  border:1px solid rgba(188,129,87,.16);
+  box-shadow:0 26px 50px -22px rgba(28,26,24,.4);
+  padding:28px 26px;display:flex;flex-direction:column;
+  transform:translateY(calc(100% + 16px));pointer-events:none;
+  transition:transform .42s cubic-bezier(.55,0,.85,.45)}
+.svc-panel .pn{font-size:10px;font-weight:600;letter-spacing:3px;color:#8a5632}
+.svc-panel .pt{font-family:'Satoshi',sans-serif;font-weight:600;font-size:19px;line-height:1.24;color:var(--ink);margin-top:10px;letter-spacing:1.4px;text-transform:uppercase}
+.svc-panel .prule{width:26px;height:1px;background:var(--accent-d);opacity:.55;margin:15px 0}
+.svc-panel p{font-size:13.5px;font-weight:400;line-height:1.7;color:#413d38;margin:0}
+.svc-panel .plink{margin-top:auto;padding-top:14px;font-size:10px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:#8a5632;display:inline-flex;align-items:center;gap:8px}
+.svc-panel .plink::after{content:'';width:16px;height:1px;background:var(--accent-d);transition:width .55s cubic-bezier(.16,1,.3,1)}
+.svc-panel .pn,.svc-panel .pt,.svc-panel .prule,.svc-panel p,.svc-panel .plink{
+  opacity:0;transform:translateY(10px);transition:opacity .18s ease-in,transform .22s ease-in}
+
+/* POINTER DEVICES — the reveal */
+@media (hover:hover) and (pointer:fine){
+  .svc:hover .svc-bg,.svc:focus-within .svc-bg{transform:scale(1.05);filter:saturate(.9) brightness(.94)}
+  .svc:hover .svc-veil,.svc:focus-within .svc-veil{opacity:0}
+  .svc:hover .svc-rest,.svc:focus-within .svc-rest{opacity:0;transform:translateY(14px);transition:opacity .22s ease-in,transform .28s ease-in}
+  .svc:hover .svc-panel,.svc:focus-within .svc-panel{transform:translateY(0);transition:transform .62s cubic-bezier(.16,1,.3,1)}
+  .svc:hover .svc-panel .plink::after,.svc:focus-within .svc-panel .plink::after{width:30px}
+  .svc:hover .svc-panel .pn,.svc:focus-within .svc-panel .pn{opacity:1;transform:none;transition:opacity .45s ease,transform .5s cubic-bezier(.16,1,.3,1);transition-delay:.2s}
+  .svc:hover .svc-panel .pt,.svc:focus-within .svc-panel .pt{opacity:1;transform:none;transition:opacity .45s ease,transform .5s cubic-bezier(.16,1,.3,1);transition-delay:.27s}
+  .svc:hover .svc-panel .prule,.svc:focus-within .svc-panel .prule{opacity:.55;transform:none;transition:opacity .45s ease,transform .5s cubic-bezier(.16,1,.3,1);transition-delay:.34s}
+  .svc:hover .svc-panel p,.svc:focus-within .svc-panel p{opacity:1;transform:none;transition:opacity .45s ease,transform .5s cubic-bezier(.16,1,.3,1);transition-delay:.4s}
+  .svc:hover .svc-panel .plink,.svc:focus-within .svc-panel .plink{opacity:1;transform:none;transition:opacity .45s ease,transform .5s cubic-bezier(.16,1,.3,1);transition-delay:.46s}
+}
+/* TOUCH — no hover: plate stays and carries the description */
+@media (hover:none),(pointer:coarse){
+  .svc-panel{display:none}
+  .svc-arrow{display:none}
+  .svc-rest .svc-desc{display:block;font-size:12.5px;font-weight:400;line-height:1.6;color:#413d38;margin-top:9px}
+}
+
+/* TESTIMONIALS CAROUSEL */
+.testi-sec{background:var(--accent-soft);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.testi-carousel{max-width:860px;margin:0 auto;position:relative}
+.testi-viewport{overflow:hidden}
+.testi-track{display:flex;transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.testi-slide{flex:0 0 100%;min-width:100%;padding:0 24px;text-align:center}
+.testi-slide .mark{font-family:'Satoshi',sans-serif;font-size:64px;line-height:.5;color:var(--accent);display:block;margin-bottom:16px}
+.tq{font-family:'Satoshi',sans-serif;font-weight:500;font-size:clamp(20px,2.6vw,30px);line-height:1.55;color:var(--ink);margin-bottom:26px}
+.ta{font-family:'Satoshi',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8a5632}
+.tb{font-size:11px;letter-spacing:1px;color:var(--ink2);margin-top:5px}
+.testi-nav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:42px}
+.testi-arrow{width:44px;height:44px;border:1px solid rgba(188,129,87,.28);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;color:var(--ink)}
+.testi-arrow:hover{border-color:var(--accent-d);color:var(--accent-d)}
+.testi-arrow:active{transform:scale(.94)}
+.testi-dots{display:flex;gap:9px;align-items:center}
+.testi-dot{width:8px;height:8px;border-radius:50%;background:rgba(188,129,87,.3);border:none;cursor:pointer;padding:0;transition:all .3s}
+.testi-dot.active{background:var(--accent-d);width:24px;border-radius:4px}
+
+/* GALLERY / INSTAGRAM */
+.ig-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:36px}
+.ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ig{position:relative;aspect-ratio:1;overflow:hidden;border-radius:3px}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ig::after{content:'';position:absolute;inset:0;background:rgba(28,26,24,0);transition:background .35s}
+.ig:hover img{transform:scale(1.07)}
+.ig:hover::after{background:rgba(28,26,24,0.12)}
+
+/* NEWS */
+.news{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ncard{background:#fff;border:1px solid var(--line2);border-radius:4px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.ncard:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(28,26,24,0.1)}
+.ncard-img{aspect-ratio:16/10;overflow:hidden}
+.ncard-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.ncard:hover .ncard-img img{transform:scale(1.06)}
+.ncard-body{padding:26px 26px 30px}
+.ncard-tag{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent-d);margin-bottom:12px}
+.ncard h3{font-family:'Satoshi',sans-serif;font-weight:500;font-size:22px;line-height:1.3;color:var(--ink);margin-bottom:12px}
+.ncard p{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-bottom:18px}
+.read{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-d);position:relative}
+.read::after{content:' →';transition:padding .25s}
+.ncard:hover .read::after{padding-left:6px}
+.ncard-date{font-size:11px;color:var(--muted);margin-top:16px;letter-spacing:1px}
+
+/* CTA */
+.cta{background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 30%,rgba(207,157,131,0.18),transparent 70%)}
+.cta-inner{position:relative;z-index:2;max-width:680px;margin:0 auto}
+.cta .eyebrow{color:var(--accent);display:inline-block;margin-bottom:16px}
+.cta h2{font-family:'Satoshi',sans-serif;font-weight:500;font-size:clamp(28px,3.9vw,47px);line-height:1.12;letter-spacing:.03em;text-transform:uppercase;margin-bottom:18px}
+.cta h2 em{font-style:italic;color:var(--accent)}
+.cta p{color:rgba(255,255,255,0.72);font-size:15px;margin-bottom:34px}
+
+/* FOOTER */
+footer{background:#fff;border-top:1px solid var(--line);padding:64px 56px 40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;max-width:1180px;margin:0 auto}
+.foot-logo{margin-bottom:18px}
+.foot-logo img{height:26px;width:auto}
+.foot-col h4{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);margin-bottom:18px;font-weight:500}
+.foot-col p,.foot-col a{font-size:13.5px;color:var(--ink2);line-height:1.9;display:block}
+.foot-col a:hover{color:var(--accent-d)}
+.foot-social{display:flex;gap:14px;margin-top:6px}
+.foot-social a{width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2);transition:all .25s}
+.foot-social a:hover{border-color:var(--accent-d);color:var(--accent-d)}
+.foot-bottom{max-width:1180px;margin:48px auto 0;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;letter-spacing:.4px}
+
+/* ABOUT / FOUNDERS */
+.about{background:var(--bg2);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:0.88fr 1.12fr;gap:clamp(48px,5vw,76px);align-items:center;max-width:1280px;margin:0 auto}
+.about-visual{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 70px rgba(28,26,24,0.12)}
+.about-visual img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.about-badge{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);padding:14px 20px;border-radius:3px}
+.about-badge .n{font-family:'Satoshi',sans-serif;font-size:30px;font-weight:500;color:var(--ink);line-height:1}
+.about-badge .l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-d);margin-top:3px}
+.about-copy .eyebrow{display:inline-block;margin-bottom:14px}
+.about-copy h2{font-family:'Satoshi',sans-serif;font-weight:500;font-size:clamp(25px,3.1vw,38px);line-height:1.16;letter-spacing:.035em;text-transform:uppercase;color:var(--ink);margin-bottom:22px}
+.about-copy p{font-size:15px;color:var(--ink2);line-height:1.85;margin-bottom:16px;max-width:66ch}
+.founders{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.founder{position:relative;padding-left:15px}
+.founder::before{content:'';position:absolute;left:0;top:5px;bottom:5px;width:2px;background:var(--accent)}
+.founder .fn{font-family:'Satoshi',sans-serif;font-size:19px;color:var(--ink);line-height:1.2}
+.founder .fr{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+/* interaction polish */
+.btn,.nav-cta,.cc,.svc,.ncard,.read,.foot-col a,.foot-social a,.logo{cursor:pointer}
+.btn:active{transform:translateY(0) scale(.97)}
+
+/* REVEAL + STAGGER */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.stagger>*{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.stagger.in>*{opacity:1;transform:translateY(0)}
+
+/* RESPECT REDUCED MOTION */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.stagger>*{opacity:1!important;transform:none!important}
+  .about-visual img{height:100%!important;transform:none!important}
+}
+
+/* SERVICE GRID — the column count is driven by the longest service name
+   ("Affiliate & Media Partnerships"). Rather than shrink that one card's type
+   and break the uniformity of the grid, the grid drops a column so every
+   title keeps the same size and still sits on a single line. */
+@media(max-width:1340px){
+  .svc-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:1060px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:800px){
+  .svc-grid{grid-template-columns:1fr}
+  .svc{aspect-ratio:16/10}
+}
+@media(max-width:980px){
+  .news-grid{grid-template-columns:1fr 1fr}
+  .ig-grid{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr;gap:40px;max-width:640px}
+  .about-visual{aspect-ratio:16/10}
+}
+@media(max-width:680px){
+  :root{--nav-h:66px;--strip-h:96px}
+  nav{padding:0 22px;height:66px}
+  section{padding:72px 22px}
+  .hero{min-height:520px}
+  .hero-over{left:22px;right:22px;bottom:calc(var(--strip-h) + 28px)}
+  .hero-over .eyebrow{font-size:10.5px;letter-spacing:2.6px;margin-bottom:12px}
+  .hero-over h1{font-size:26px;letter-spacing:2.6px;margin-bottom:12px}
+  .hero-over p{font-size:15px;margin-bottom:20px}
+  .hero-btns .btn{padding:13px 20px;font-size:11px}
+  .film-toggle{right:14px;top:14px;bottom:auto;width:38px;height:38px}
+  .hero-mq{padding:12px 0 14px}
+  .hero-mq-label{font-size:9.5px;letter-spacing:2.4px;margin-bottom:8px}
+  .hero-mq-item{padding:0 22px;height:44px}
+  .hero-mq-item img{height:26px;max-width:110px}
+  .news-grid,.ig-grid,.foot-grid{grid-template-columns:1fr 1fr}
+  .news-grid,.foot-grid{grid-template-columns:1fr}
+  .svc{aspect-ratio:4/3}
+  .intro-meta{gap:32px}
+  footer{padding:48px 22px 32px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV — centered logo (Fabric PR reference) -->
+<nav id="nav">
+  <div class="nav-side"></div>
+  <a class="logo" href="#" aria-label="TASK PR home"><img src="images/logo.svg" alt="TASK PR"></a>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- NAV SCRIM + RIGHT-SIDE SLIDING PANEL -->
+<div class="nav-scrim" id="navScrim"></div>
+<div class="nav-panel" id="navOverlay">
+  <a class="np-link" href="#">Home</a>
+  <div class="np-link" id="svcToggle">
+    Services
+    <svg class="np-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="np-submenu" id="svcSubmenu">
+    <a href="#">Public Relations</a>
+    <a href="#">Influencer Marketing</a>
+    <a href="#">Social Media Management</a>
+    <a href="#">Content Creation</a>
+    <a href="#">Celebrity Events &amp; Launches</a>
+    <a href="#">Celebrity Relations &amp; Seeding</a>
+    <a href="#">Production</a>
+    <a href="#">SEO &amp; Digital PR</a>
+    <a href="#">Website Audits</a>
+    <a href="#">E-Commerce PR</a>
+    <a href="#">Affiliate &amp; Media Partnerships</a>
+    <a href="#">Media Planning</a>
+  </div>
+  <a class="np-link" href="#">About</a>
+  <a class="np-link" href="#">Clients</a>
+  <a class="np-link" href="#">News &amp; Events</a>
+  <a class="np-link" href="#">Contact</a>
+  <a href="#" class="np-cta">Work With Us</a>
+</div>
+
+<!-- HERO — full-screen brand film (muted), headline bottom-left, client strip over the film -->
+<header class="hero">
+  <video id="heroVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="images/hero-ss27-poster.jpg" aria-label="TASK PR brand film: London street style and the TASK PR showroom">
+    <source src="images/hero-ss27-960.mp4" type="video/mp4" media="(max-width: 760px)">
+    <source src="images/hero-ss27-1920.mp4" type="video/mp4">
+  </video>
+  <div class="hero-veil"></div>
+  <div class="hero-over">
+    <span class="eyebrow">Fashion · Lifestyle · Interiors PR</span>
+    <h1>Where Brands Meet <em>the Media</em></h1>
+    <p>For over 15 years we have connected brands with the editors, journalists and influencers who shape culture, across London, Munich &amp; Berlin.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary">Work With Us</a>
+      <a class="btn btn-ghost">View Our Clients</a>
+    </div>
+  </div>
+  <button class="film-toggle" id="filmToggle" type="button" aria-label="Pause video">
+    <svg class="ic-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12" rx="1"/><rect x="8.6" y="1" width="3.4" height="12" rx="1"/></svg>
+    <svg class="ic-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.4v11.2a.6.6 0 0 0 .9.5l9-5.6a.6.6 0 0 0 0-1L3.9.9a.6.6 0 0 0-.9.5z"/></svg>
+  </button>
+
+<!-- LOGO STRIP -->
+<div class="hero-mq" id="heroMq">
+  <div class="hero-mq-label">Trusted by <b>TASK PR</b> clients</div>
+  <div class="hero-mq-track" id="heroMqTrack">
+    <div class="hero-mq-item"><img src="images/clients/trans/falke-dark.png" alt="FALKE"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/marccain-dark.png" alt="Marc Cain"></div>
+    <div class="hero-mq-item"><img src="images/clients/sofa-dark.png" alt="sofa.com"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/seasalt-dark.png" alt="Seasalt Cornwall"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/mackenzie-dark.png" alt="MacKenzie-Childs"></div>
+    <div class="hero-mq-item"><img src="images/clients/reallywild-dark.png" alt="Really Wild"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/dkny-2.png" alt="DKNY"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/olivia-b.png" alt="Olivia Burton"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/tateossian-300.png" alt="Tateossian"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/reebok-300x.png" alt="Reebok"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/jaeger-300.png" alt="Jaeger"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/barneys.png" alt="Barneys Originals"></div>
+    <div class="hero-mq-item"><img src="images/clients/Sealskinz-logo-v2-02.png" alt="Sealskinz"></div>
+    <div class="hero-mq-item"><img src="images/clients/trans/calvin.png" alt="Calvin Klein"></div>
+  </div>
+</div>
+</header>
+
+<!-- INTRO -->
+<section class="intro reveal">
+  <span class="eyebrow">Who We Are</span>
+  <p class="lead" style="margin-top:22px">We are an independent <b>fashion, lifestyle &amp; interiors PR agency</b> securing consistent, meaningful coverage that positions brands as authoritative voices within their sectors.</p>
+  <div class="intro-meta stagger" id="stats">
+    <div class="im"><div class="im-v" data-target="15" data-suffix="+">0</div><div class="im-l">Years Experience</div></div>
+    <div class="im"><div class="im-v" data-target="100" data-suffix="+">0</div><div class="im-l">Brands Represented</div></div>
+    <div class="im"><div class="im-v" data-target="2" data-suffix="">0</div><div class="im-l">Markets · UK &amp; DE</div></div>
+    <div class="im"><div class="im-v" data-target="12" data-suffix="">0</div><div class="im-l">Integrated Services</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services reveal">
+  <div class="sec-head">
+    <span class="eyebrow">What We Do</span>
+    <h2>Integrated communications,<br>built for modern brands</h2>
+    <p>Six disciplines working as one strategy — not separate teams.</p>
+  </div>
+  <div class="svc-grid stagger">
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/pr-1.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">01</span><h3>Public Relations</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Strategic editorial coverage across the most prestigious UK and German print and digital titles.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">01</span><span class="pt" aria-hidden="true">Public Relations</span><span class="prule"></span><p>Strategic editorial coverage across the most prestigious UK and German print and digital titles.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/influencer-marketing-1.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">02</span><h3>Influencer Marketing</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Creative concepts, organic outreach and contract negotiation with the creators who drive culture.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">02</span><span class="pt" aria-hidden="true">Influencer Marketing</span><span class="prule"></span><p>Creative concepts, organic outreach and contract negotiation with the creators who drive culture.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/social-1.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">03</span><h3>Social Media Management</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Channel growth and content strategy for some of the UK &amp; Germany's best-loved brands.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">03</span><span class="pt" aria-hidden="true">Social Media Management</span><span class="prule"></span><p>Channel growth and content strategy for some of the UK &amp; Germany's best-loved brands.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/content-creation-1.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">04</span><h3>Content Creation</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Bespoke imagery, influencer shoots, lookbooks, campaigns, still-life and flat lays.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">04</span><span class="pt" aria-hidden="true">Content Creation</span><span class="prule"></span><p>Bespoke imagery, influencer shoots, lookbooks, campaigns, still-life and flat lays.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/events.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">05</span><h3>Celebrity Events &amp; Launches</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Media, influencer and celebrity events and brand launches that make an impact.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">05</span><span class="pt" aria-hidden="true">Celebrity Events &amp; Launches</span><span class="prule"></span><p>Media, influencer and celebrity events and brand launches that make an impact.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/celebrity.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">06</span><h3>Celebrity Relations &amp; Seeding</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Product seeding and strong relations with celebrity stylists and agents.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">06</span><span class="pt" aria-hidden="true">Celebrity Relations &amp; Seeding</span><span class="prule"></span><p>Product seeding and strong relations with celebrity stylists and agents.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/production-1.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">07</span><h3>Production</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">End-to-end production for fashion, interiors and lifestyle brand campaigns.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">07</span><span class="pt" aria-hidden="true">Production</span><span class="prule"></span><p>End-to-end production for fashion, interiors and lifestyle brand campaigns.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/sea-main-img.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">08</span><h3>SEO &amp; Digital PR</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Link building and backlinks from high domain-authority sites to grow traffic and sales.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">08</span><span class="pt" aria-hidden="true">SEO &amp; Digital PR</span><span class="prule"></span><p>Link building and backlinks from high domain-authority sites to grow traffic and sales.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/website-audits.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">09</span><h3>Website Audits</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Technical and content audits to strengthen discoverability and performance.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">09</span><span class="pt" aria-hidden="true">Website Audits</span><span class="prule"></span><p>Technical and content audits to strengthen discoverability and performance.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/ecommerce-1.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">10</span><h3>E-Commerce PR</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">PR built to convert publicity into sales for fashion, interiors and lifestyle brands.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">10</span><span class="pt" aria-hidden="true">E-Commerce PR</span><span class="prule"></span><p>PR built to convert publicity into sales for fashion, interiors and lifestyle brands.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/pr-affiliate.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">11</span><h3>Affiliate &amp; Media Partnerships</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Affiliate activations set up on leading platforms and media networks.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">11</span><span class="pt" aria-hidden="true">Affiliate &amp; Media Partnerships</span><span class="prule"></span><p>Affiliate activations set up on leading platforms and media networks.</p><span class="plink">Explore</span></div></article>
+    <article class="svc" tabindex="0"><img class="svc-bg" src="images/media-planning-main.jpg" alt="" loading="lazy"><span class="svc-veil"></span><div class="svc-rest"><div class="svc-rest-row"><span class="svc-n">12</span><h3>Media Planning</h3><span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div><span class="svc-desc">Strategic planning that ensures every activity lands with maximum impact.</span></div><div class="svc-panel"><span class="pn" aria-hidden="true">12</span><span class="pt" aria-hidden="true">Media Planning</span><span class="prule"></span><p>Strategic planning that ensures every activity lands with maximum impact.</p><span class="plink">Explore</span></div></article>
+  </div>
+</section>
+
+<!-- ABOUT / FOUNDERS -->
+<section class="about reveal">
+  <div class="about-grid">
+    <div class="about-visual" data-parallax>
+      <img src="images/1779127573000-1024x683.jpg" alt="TASK PR founders at a panel event">
+      <div class="about-badge"><div class="n">Est. 2011</div><div class="l">London &amp; Germany</div></div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">Our Story</span>
+      <h2>Fashion PR,<br>personally led since 2011</h2>
+      <p>TASK PR is the brainchild of Tamara Kretzer and André Schlagowski, who launched the agency in 2011 with one goal — a bespoke, personal service that keeps each client's needs the number-one priority, every single day.</p>
+      <p>With in-house heritage across Diesel, Mango, Debenhams and Thomas Sabo, our London and German teams deliver strategic PR, digital and social campaigns across accounts from Marc Cain and Falke to Maurice Lacroix and Graduate Fashion Week — backed by a network reaching the USA, Italy, Spain, France and Scandinavia.</p>
+      <div class="founders">
+        <div class="founder"><div class="fn">Tamara Kretzer</div><div class="fr">Co-Founder</div></div>
+        <div class="founder"><div class="fn">André Schlagowski</div><div class="fr">Co-Founder</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec reveal">
+  <div class="sec-head">
+    <span class="eyebrow">Client Voices</span>
+    <h2>What our clients say</h2>
+  </div>
+  <div class="testi-carousel" id="testiCarousel">
+    <div class="testi-viewport">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-slide">
+          <span class="mark">&ldquo;</span>
+          <p class="tq">TASK PR consistently delivers coverage that moves the needle. Their relationships with editors are genuinely second to none in the industry.</p>
+          <div class="ta">Marketing Director</div><div class="tb">Thomas Sabo UK</div>
+        </div>
+        <div class="testi-slide">
+          <span class="mark">&ldquo;</span>
+          <p class="tq">What sets them apart is the seamless integration of PR, influencer and social. It truly feels like one unified strategy, not three separate teams.</p>
+          <div class="ta">Brand Manager</div><div class="tb">Seasalt Cornwall</div>
+        </div>
+        <div class="testi-slide">
+          <span class="mark">&ldquo;</span>
+          <p class="tq">TASK PR has been instrumental in raising our profile in the interiors press. Their relationships with key editors have opened doors that really matter for our brand.</p>
+          <div class="ta">Head of Marketing</div><div class="tb">sofa.com</div>
+        </div>
+        <div class="testi-slide">
+          <span class="mark">&ldquo;</span>
+          <p class="tq">Five years in, TASK PR still feel like an extension of our own team. They know our brand inside out and consistently deliver coverage that impacts our UK performance.</p>
+          <div class="ta">UK Marketing Manager</div><div class="tb">FALKE</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="testi-arrow" id="testiPrev" aria-label="Previous testimonial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="testi-arrow" id="testiNext" aria-label="Next testimonial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM / GALLERY -->
+<section class="ig-sec reveal">
+  <div class="ig-head">
+    <div>
+      <span class="eyebrow">Follow Our World</span>
+      <h2 class="serif" style="font-size:clamp(28px,3.6vw,42px);color:var(--ink);font-weight:400;margin-top:8px">@taskpr</h2>
+    </div>
+    <a class="read">Follow on Instagram</a>
+  </div>
+  <div class="ig-grid stagger">
+    <div class="ig"><img src="images/seasalt-mw.jpg" alt=""></div>
+    <div class="ig"><img src="images/marccain.jpg" alt=""></div>
+    <div class="ig"><img src="images/thomassabo.jpg" alt=""></div>
+    <div class="ig"><img src="images/falke.jpg" alt=""></div>
+    <div class="ig"><img src="images/seasalt-ww.jpg" alt=""></div>
+    <div class="ig"><img src="images/people.jpg" alt=""></div>
+    <div class="ig"><img src="images/sofa.jpg" alt=""></div>
+    <div class="ig"><img src="images/social.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news reveal">
+  <div class="sec-head">
+    <span class="eyebrow">News &amp; Events</span>
+    <h2>Latest in fashion PR</h2>
+  </div>
+  <div class="news-grid stagger">
+    <article class="ncard">
+      <div class="ncard-img"><img src="images/social.jpg" alt=""></div>
+      <div class="ncard-body">
+        <div class="ncard-tag">News</div>
+        <h3>Sofa.com Wins at the Ideal Home Awards</h3>
+        <p>TASK PR was delighted to support sofa.com at the recent Ideal Home Awards in London, where the brand received two major accolades.</p>
+        <a class="read">Read More</a>
+        <div class="ncard-date">June 2, 2026</div>
+      </div>
+    </article>
+    <article class="ncard">
+      <div class="ncard-img"><img src="images/people.jpg" alt=""></div>
+      <div class="ncard-body">
+        <div class="ncard-tag">Events</div>
+        <h3>Really Wild London Craft Week: Tweed on Screen</h3>
+        <p>During London Craft Week, TASK PR supported Really Wild Clothing in hosting an evening celebrating the heritage and modern evolution of tweed.</p>
+        <a class="read">Read More</a>
+        <div class="ncard-date">May 21, 2026</div>
+      </div>
+    </article>
+    <article class="ncard">
+      <div class="ncard-img"><img src="images/marccain.jpg" alt=""></div>
+      <div class="ncard-body">
+        <div class="ncard-tag">News</div>
+        <h3>How AI Search Is Reshaping Brand Visibility</h3>
+        <p>Why earned media and PR matter more than ever in an era of AI-driven discovery — and how brands can stay ahead of the shift.</p>
+        <a class="read">Read More</a>
+        <div class="ncard-date">May 13, 2026</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta reveal">
+  <div class="cta-inner">
+    <span class="eyebrow">Let's Talk</span>
+    <h2>Ready to elevate <em>your brand?</em></h2>
+    <p>Tell us about your brand and let's explore what TASK PR can build for you across the UK and German markets.</p>
+    <a class="btn btn-primary">Book a Discovery Call</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="foot-logo"><img src="images/logo.svg" alt="TASK PR"></div>
+      <p style="font-size:13.5px;color:var(--ink2);max-width:240px">Independent fashion, lifestyle &amp; interiors PR, digital communications, social media &amp; content creation.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Get In Touch</h4>
+      <p><b style="color:var(--ink);font-weight:500">TASK PR Ltd UK</b><br>96 Great Titchfield Street<br>London W1W 6SQ</p>
+      <a href="tel:+442076361399">+44 (0) 20 7636 1399</a>
+      <a href="mailto:info@taskpr.com">info@taskpr.com</a>
+    </div>
+    <div class="foot-col">
+      <h4>Germany</h4>
+      <p><b style="color:var(--ink);font-weight:500">TASK PR GmbH</b><br>Munich &amp; Berlin, Germany</p>
+      <a href="mailto:info@taskpr.com">info@taskpr.com</a>
+    </div>
+    <div class="foot-col">
+      <h4>Social</h4>
+      <div class="foot-social">
+        <a title="Instagram">IG</a><a title="Facebook">f</a><a title="LinkedIn">in</a><a title="TikTok">♪</a>
+      </div>
+      <p style="margin-top:18px"><a href="#">Privacy Notice</a></p>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2011 – 2026 Task PR Ltd. All rights reserved · Company Number 7518088 registered in England · Registered Office: 167–169 Great Portland Street, 5th Floor, London W1W 5PF</div>
+</footer>
+
+<script>
+const heroMqTrack=document.getElementById('heroMqTrack');
+if(heroMqTrack) heroMqTrack.innerHTML+=heroMqTrack.innerHTML;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// hero film: keep film + nav + client strip inside the first screen, pause/play control
+(function(){
+  const root=document.documentElement, navEl=document.getElementById('nav'), strip=document.getElementById('heroMq');
+  const v=document.getElementById('heroVideo'), btn=document.getElementById('filmToggle');
+  const fit=()=>{ if(navEl) root.style.setProperty('--nav-h',navEl.offsetHeight+'px'); if(strip) root.style.setProperty('--strip-h',strip.offsetHeight+'px'); };
+  fit(); addEventListener('resize',fit,{passive:true}); addEventListener('load',fit);
+  if(!v||!btn) return;
+  const sync=()=>{ const p=v.paused; btn.classList.toggle('paused',p); btn.setAttribute('aria-label',p?'Play video':'Pause video'); };
+  btn.addEventListener('click',()=>{ v.paused?v.play():v.pause(); });
+  v.addEventListener('play',sync); v.addEventListener('pause',sync);
+  const hero=v.closest('.hero'), ENDCARD=26.6;
+  if(hero) v.addEventListener('timeupdate',()=>hero.classList.toggle('is-endcard',v.currentTime>=ENDCARD));
+  if(reduce){ v.removeAttribute('autoplay'); v.pause(); }
+  sync();
+})();
+
+// nav shadow on scroll
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+
+// centered-logo nav: burger toggles right-side sliding panel
+const burger=document.getElementById('navBurger');
+const overlay=document.getElementById('navOverlay');
+const scrim=document.getElementById('navScrim');
+function closePanel(){
+  overlay.classList.remove('open'); scrim.classList.remove('open');
+  burger.classList.remove('open'); burger.setAttribute('aria-expanded','false');
+  document.body.style.overflow='';
+}
+function openPanel(){
+  overlay.classList.add('open'); scrim.classList.add('open');
+  burger.classList.add('open'); burger.setAttribute('aria-expanded','true');
+  document.body.style.overflow='hidden';
+}
+burger.addEventListener('click',()=>{ overlay.classList.contains('open')?closePanel():openPanel(); });
+scrim.addEventListener('click',closePanel);
+overlay.querySelectorAll('a').forEach(a=>a.addEventListener('click',closePanel));
+addEventListener('keydown',e=>{ if(e.key==='Escape' && overlay.classList.contains('open')) closePanel(); });
+
+// Services expandable submenu (Fabric "Tactics" pattern)
+const svcToggle=document.getElementById('svcToggle');
+const svcSubmenu=document.getElementById('svcSubmenu');
+svcToggle.addEventListener('click',()=>{
+  svcToggle.classList.toggle('open');
+  svcSubmenu.classList.toggle('open');
+});
+
+// reveal + staggered children
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    const el=e.target;
+    if(el.classList.contains('stagger')){
+      [...el.children].forEach((c,i)=>{c.style.transitionDelay=(i*55)+'ms';});
+    }
+    el.classList.add('in');
+    io.unobserve(el);
+  }
+}),{threshold:0.12});
+document.querySelectorAll('.reveal, .stagger').forEach(el=>io.observe(el));
+
+// subtle parallax on the About image (transform only, reduced-motion safe)
+const px=document.querySelector('[data-parallax] img');
+if(px && !reduce){
+  const frame=px.closest('[data-parallax]');
+  let ticking=false;
+  const update=()=>{
+    const r=frame.getBoundingClientRect();
+    if(r.bottom>0 && r.top<innerHeight){
+      const prog=(r.top+r.height/2-innerHeight/2)/innerHeight;
+      px.style.transform='translateY('+(prog*-28).toFixed(1)+'px)';
+    }
+    ticking=false;
+  };
+  addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true;}},{passive:true});
+  update();
+}
+
+// stats counter
+const stats=document.getElementById('stats');
+if(stats){
+  const so=new IntersectionObserver(es=>{
+    if(es[0].isIntersecting){
+      stats.querySelectorAll('.im-v').forEach(el=>{
+        const target=+el.dataset.target, suffix=el.dataset.suffix||'';
+        if(reduce){el.textContent=target+suffix;return;}
+        const dur=1600, t0=performance.now();
+        const tick=now=>{
+          const p=Math.min((now-t0)/dur,1);
+          const eased=1-Math.pow(1-p,3);
+          el.textContent=Math.round(eased*target)+suffix;
+          if(p<1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+      so.disconnect();
+    }
+  },{threshold:0.4});
+  so.observe(stats);
+}
+
+// testimonials carousel (auto + manual)
+(function(){
+  const car=document.getElementById('testiCarousel'); if(!car) return;
+  const track=document.getElementById('testiTrack');
+  const slides=[...track.children];
+  const dotsWrap=document.getElementById('testiDots');
+  let i=0, timer=null;
+  slides.forEach((_,idx)=>{
+    const b=document.createElement('button');
+    b.className='testi-dot'+(idx===0?' active':'');
+    b.setAttribute('aria-label','Go to testimonial '+(idx+1));
+    b.addEventListener('click',()=>go(idx));
+    dotsWrap.appendChild(b);
+  });
+  const dots=[...dotsWrap.children];
+  function go(n){
+    i=(n+slides.length)%slides.length;
+    track.style.transform='translateX('+(-i*100)+'%)';
+    dots.forEach((d,x)=>d.classList.toggle('active',x===i));
+    restart();
+  }
+  const next=()=>go(i+1), prev=()=>go(i-1);
+  document.getElementById('testiNext').addEventListener('click',next);
+  document.getElementById('testiPrev').addEventListener('click',prev);
+  function start(){ if(reduce) return; timer=setInterval(next,6000); }
+  function restart(){ clearInterval(timer); start(); }
+  car.addEventListener('mouseenter',()=>clearInterval(timer));
+  car.addEventListener('mouseleave',start);
+  let sx=null;
+  track.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  track.addEventListener('touchend',e=>{
+    if(sx===null) return;
+    const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>40){ dx<0?next():prev(); }
+    sx=null;
+  });
+  start();
+})();
+</script>
+</body>
+</html>
+
