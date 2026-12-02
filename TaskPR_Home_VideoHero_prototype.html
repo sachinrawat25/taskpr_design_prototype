@@ -316,18 +316,16 @@ footer{background:#fff;border-top:1px solid var(--line);padding:64px 56px 40px}
   :root{--nav-h:66px;--strip-h:96px}
   nav{padding:0 22px;height:66px}
   section{padding:72px 22px}
-  /* phones show the WHOLE film (all three panels, nothing cropped): the film
-     runs full width at its own 64:27 shape, copy and client ribbon stack below */
-  /* Full-screen on phones too. Behind everything the same film runs blurred and
-     dimmed to fill the screen; on top the real film plays whole and uncropped,
-     centred in the space above the headline. Copy and ribbon sit over the moving
-     film like on desktop. */
+  /* Full-screen on phones. The film's middle panel (portrait cut, holds the whole
+     TASK PR logo) runs full width from the top and fades out at its foot into a
+     blurred, dimmed copy of the same film that fills the rest of the screen.
+     Headline, buttons and ribbon sit over the moving film like on desktop. */
   .hero{height:calc(100svh - var(--nav-h));min-height:560px;display:flex;flex-direction:column;background:#000}
-  .hero video#heroVideo{position:relative;z-index:2;inset:auto;flex:none;height:auto;aspect-ratio:64/27;margin:max(64px,7svh) 0 auto;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-  .hero video.hero-bg{position:absolute;z-index:0;inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px);object-fit:cover;filter:blur(16px) brightness(.62) saturate(1.35);pointer-events:none}
-  .hero-veil{z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.15) 100%)}
-  .hero-over{position:relative;z-index:2;flex:none;left:auto;right:auto;bottom:auto;max-width:none;padding:0 22px 26px}
-  .hero.is-endcard .hero-over .eyebrow,.hero.is-endcard .hero-over h1{opacity:1;transform:none}
+  .hero video#heroVideo{position:absolute;z-index:1;top:0;left:0;right:0;bottom:auto;width:100%;height:auto;aspect-ratio:79/100;object-fit:cover;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+  .hero video.hero-bg{position:absolute;z-index:0;inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px);object-fit:cover;filter:blur(16px) brightness(.55) saturate(1.3);pointer-events:none}
+  .hero-veil{z-index:2;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 38%,rgba(0,0,0,0) 62%)}
+  .hero-over{position:relative;z-index:3;flex:none;margin-top:auto;left:auto;right:auto;bottom:auto;max-width:none;padding:0 22px 26px}
   .hero-over .eyebrow{font-size:11px;letter-spacing:2.6px;margin-bottom:14px}
   .hero-over h1{font-size:clamp(28px,8.4vw,36px);line-height:1.1;letter-spacing:2.4px;margin-bottom:22px}
   .hero-over h1 em{display:block}
@@ -336,7 +334,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:64px 56px 40px}
   .hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .hero-btns .btn{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 10px;font-size:11px;letter-spacing:1.4px}
   .film-toggle{right:10px;top:10px;bottom:auto;width:44px;height:44px}
-  .hero-mq{position:relative;flex:none;padding:12px 0 calc(14px + env(safe-area-inset-bottom))}
+  .hero-mq{position:relative;z-index:3;flex:none;padding:12px 0 calc(14px + env(safe-area-inset-bottom))}
   .hero-mq-label{font-size:10px;letter-spacing:2.4px;margin-bottom:8px}
   .hero-mq-item{padding:0 20px;height:40px}
   .hero-mq-item img{width:calc(var(--w) * .66)}
@@ -391,6 +389,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:64px 56px 40px}
 <!-- HERO — full-screen brand film (muted), headline bottom-left, client strip over the film -->
 <header class="hero">
   <video id="heroVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="images/hero-ss27-v4-poster.jpg" aria-label="TASK PR brand film: London street style and the TASK PR showroom">
+    <source src="images/hero-ss27-v4-mobile.mp4" type="video/mp4" media="(max-width: 680px)">
     <source src="images/hero-ss27-v4-960.mp4" type="video/mp4" media="(max-width: 1024px)">
     <source src="images/hero-ss27-v4-1920.mp4" type="video/mp4">
   </video>
@@ -646,7 +645,7 @@ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(hero) ['timeupdate','playing','pause','seeked'].forEach(e=>v.addEventListener(e,logoMoment));
   if(reduce){ v.removeAttribute('autoplay'); v.pause(); }
   // phones: a blurred copy of the film fills the full-screen hero behind the
-  // uncropped film. Created only on phones so desktop never loads it.
+  // middle-panel film. Created only on phones so desktop never loads it.
   if(hero && matchMedia('(max-width: 680px)').matches){
     const bg=document.createElement('video');
     bg.className='hero-bg'; bg.muted=true; bg.loop=true; bg.playsInline=true; bg.setAttribute('playsinline','');
