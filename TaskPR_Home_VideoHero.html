@@ -548,7 +548,8 @@ ref: https://smashballoon.com/snippet/change-the-number-of-columns-for-small-scr
 
 @media (max-width:767px){
   #tpvh{height:auto;min-height:0}
-  #tpvh .tpvh-video{position:relative;inset:auto;height:auto;aspect-ratio:64/27}
+  /* Phones play the portrait cut of the film's middle panel (the logo fits inside it) */
+  #tpvh .tpvh-video{position:relative;inset:auto;height:auto;aspect-ratio:79/100;max-height:calc(100svh - var(--tpvh-head) - 120px);object-fit:cover;object-position:50% 50%}
   #tpvh .tpvh-veil{display:none}
   #tpvh .tpvh-copy{position:relative;left:auto;bottom:auto;padding:26px 22px 30px;background:#0e0c0a;max-width:none}
   #tpvh .tpvh-eyebrow{font-size:10.5px;letter-spacing:2.6px;margin-bottom:12px}
@@ -693,7 +694,7 @@ class="hfeed site" id="page">
 				<div data-elementor-type="wp-page" data-elementor-id="17" class="elementor elementor-17" data-elementor-post-type="page">
 				<header class="tpvh" id="tpvh" aria-label="TASK PR brand film">
   <video class="tpvh-video" id="tpvhVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="images/hero-ss27-v4-poster.jpg" aria-label="TASK PR brand film: London street style and the TASK PR showroom">
-    <source src="images/hero-ss27-v4-960.mp4" type="video/mp4" media="(max-width: 760px)">
+    <source src="images/hero-ss27-v4-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
     <source src="images/hero-ss27-v4-1920.mp4" type="video/mp4">
   </video>
   <div class="tpvh-veil" aria-hidden="true"></div>
