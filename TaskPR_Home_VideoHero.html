@@ -513,7 +513,7 @@ ref: https://smashballoon.com/snippet/change-the-number-of-columns-for-small-scr
    Everything is scoped to #tpvh so the Elementor kit / Astra globals
    (h1 colour, link colour, button skin) cannot leak in. */
 :root{--tpvh-head:84px;--tpvh-strip:170px}
-#tpvh{position:relative;width:100%;height:max(420px,calc(100svh - var(--tpvh-head) - var(--tpvh-strip)));overflow:hidden;background:#0e0c0a;color:#fff;isolation:isolate;font-family:'Satoshi',sans-serif}
+#tpvh{position:relative;width:100%;height:max(560px,calc(100svh - var(--tpvh-head) - var(--tpvh-strip)));overflow:hidden;background:#0e0c0a;color:#fff;isolation:isolate;font-family:'Satoshi',sans-serif}
 #tpvh .tpvh-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #tpvh .tpvh-veil{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(0deg,rgba(14,12,10,.82) 0%,rgba(14,12,10,.45) 30%,rgba(14,12,10,0) 62%),
@@ -541,9 +541,10 @@ ref: https://smashballoon.com/snippet/change-the-number-of-columns-for-small-scr
 #tpvh .tpvh-toggle.paused .ic-pause{display:none}
 
 /* Client strip: same staging widget, tightened so it fits the first screen */
-.elementor-17 .elementor-element.elementor-element-tpwmq{--padding-top:20px;--padding-bottom:22px;--gap:10px;--row-gap:10px;padding-top:20px!important;padding-bottom:22px!important;gap:10px!important}
-.elementor-17 .elementor-element.elementor-element-tprmqlbl .elementor-heading-title{margin:0!important}
-.elementor-17 .elementor-element.elementor-element-tpwlogos img{max-height:92px!important;width:auto!important;margin:0 auto}
+.elementor-17 .elementor-element.elementor-element-tpwmq{--padding-top:16px;--padding-bottom:18px;--gap:12px;--row-gap:12px;padding-top:16px!important;padding-bottom:18px!important;gap:12px!important}
+.elementor-17 .elementor-element.elementor-element-tprmqlbl .elementor-heading-title,
+.elementor-17 .elementor-element.elementor-element-tprmqlbl > .elementor-widget-container{margin:0!important}
+.elementor-17 .elementor-element.elementor-element-tpwlogos img{max-height:72px!important;width:auto!important;margin:0 auto}
 
 @media (max-width:767px){
   #tpvh{height:auto;min-height:0}
@@ -691,9 +692,9 @@ class="hfeed site" id="page">
 		<div class="ast-container">
 				<div data-elementor-type="wp-page" data-elementor-id="17" class="elementor elementor-17" data-elementor-post-type="page">
 				<header class="tpvh" id="tpvh" aria-label="TASK PR brand film">
-  <video class="tpvh-video" id="tpvhVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="images/hero-ss27-poster.jpg" aria-label="TASK PR brand film: London street style and the TASK PR showroom">
-    <source src="images/hero-ss27-960.mp4" type="video/mp4" media="(max-width: 760px)">
-    <source src="images/hero-ss27-1920.mp4" type="video/mp4">
+  <video class="tpvh-video" id="tpvhVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture poster="images/hero-ss27-v4-poster.jpg" aria-label="TASK PR brand film: London street style and the TASK PR showroom">
+    <source src="images/hero-ss27-v4-960.mp4" type="video/mp4" media="(max-width: 760px)">
+    <source src="images/hero-ss27-v4-1920.mp4" type="video/mp4">
   </video>
   <div class="tpvh-veil" aria-hidden="true"></div>
   <div class="tpvh-copy">
